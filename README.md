@@ -76,7 +76,7 @@ Only L2/L3 raw data enters the leaderboard. The public ranking compares C p99 on
 
 ## Submit
 
-- Public call issue: https://github.com/i11usoryCat/t0-feel-benchmark/issues
+- Public call issue: https://github.com/sub-specie-aeternitatis/t0-feel-benchmark/issues
 - Follow [SUBMISSION.md](SUBMISSION.md) and [DATA_FORMAT.md](DATA_FORMAT.md).
 - Use `.github/ISSUE_TEMPLATE/c-data-submission.yml`.
 - Submissions are checked by a script; records without raw data do not enter the leaderboard.
