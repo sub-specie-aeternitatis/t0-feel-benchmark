@@ -32,6 +32,7 @@ T0 当前没有可提交的 C 数据：
 - [C 的测量方法](METHOD.md)
 - [证据等级与排行规则](SCORE.md)
 - [提交 C 数据（不发固件）](SUBMISSION.md)
+- [如何证明数据是真的](VERIFICATION.md)
 - [排行榜](LEADERBOARD.md)
 - [竞技固件公开资料观察名单](WATCHLIST.md)
 - [数据格式](DATA_FORMAT.md)

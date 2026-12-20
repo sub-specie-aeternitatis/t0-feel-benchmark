@@ -26,10 +26,12 @@ L3  独立第三方按同一方法复现
 Rules:
 
 ```text
-L2+: 才允许写 “measured C”
-L3:   才允许写 “independently reproduced”
+L2: 只允许写 “L2 self-reported”
+L3: 才允许写 “independently reproduced”
 L0/L1: 不进入 C leaderboard
 ```
+
+See [VERIFICATION.md](VERIFICATION.md) for identity, raw data, sealed sample, independent tester and anti-fake rules.
 
 ## 3. Ranking rules
 
