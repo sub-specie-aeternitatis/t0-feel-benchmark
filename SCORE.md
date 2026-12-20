@@ -5,11 +5,11 @@
 The stage scale describes evidence, not marketing.
 
 ```text
-S0  概念/架构
-S1  代码 + 构建 + 回归
-S2  板级 bring-up（功能）
-S3  实测性能
-S4  独立复现 + 认证 + 量产
+S0  Concept / architecture
+S1  Code + build + regression
+S2  Board bring-up (functional)
+S3  Measured performance
+S4  Independent reproduction + certification + production
 ```
 
 Reference project T0 is currently S1 and has no C data. No board measurement is claimed.
@@ -17,21 +17,22 @@ Reference project T0 is currently S1 and has no C data. No board measurement is 
 ## 2. Measurement levels
 
 ```text
-L0  只有口头/营销声称
-L1  软件 HID 时间戳（不是 C）
-L2  硬件夹具端到端 C + 原始数据
-L3  独立第三方按同一方法复现
+L0  verbal/marketing claim only
+L1  software HID timestamps (not C)
+L2  hardware-fixture end-to-end C + raw data
+L3  independent reproduction by a third party
 ```
 
 Rules:
 
 ```text
-L2: 只允许写 “L2 self-reported”
-L3: 才允许写 “independently reproduced”
-L0/L1: 不进入 C leaderboard
+L2: label as "L2 self-reported" only
+L3: label as "independently reproduced"
+L0/L1: not in the C leaderboard
 ```
 
-See [VERIFICATION.md](VERIFICATION.md) for identity, raw data, sealed sample, independent tester and anti-fake rules.
+See [VERIFICATION.md](VERIFICATION.md) for identity, raw data, sealed sample,
+independent tester, and anti-fake rules.
 
 ## 3. Ranking rules
 
@@ -41,8 +42,7 @@ Never mix L1 with L2/L3. Never mix 1K/2K/4K/8K. Put missing data as blank, not z
 
 No public L2/L3 data is present in this repository at the moment. A model or estimate cannot enter the leaderboard.
 
-The public benchmark does not define an internal score target and does not request
-internal sensor configuration or control-algorithm details.
+The public benchmark does not define an internal score target and does not request internal sensor configuration or control-algorithm details.
 
 ## 4. Required fields for any ranked row
 

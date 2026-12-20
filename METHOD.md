@@ -1,139 +1,139 @@
 # Measurement Method: C
 
-本方法只测 **C（端到端延迟）**，不需要公开固件、传感器配置或控制算法。
+This method measures only **C (end-to-end latency)**. It does not require firmware publication, sensor configuration, or control-algorithm details.
 
-## 1. 定义
-
-```text
-C = 传感器帧产生（sensor frame）
-    → 主机收到 USB HID 报告
-```
-
-C 不是：
+## 1. Definition
 
 ```text
-鼠标到接收器的空口时间
-固件处理时间
-软件轮询间隔
-HID 报告间隔
-“竞技模式”标签
+C = sensor frame event
+    → host receives the USB HID report
 ```
 
-C 必须报告：
+C is not:
+
+```text
+air time from mouse to receiver
+firmware processing time
+software polling interval
+HID report interval
+a "competitive mode" label
+```
+
+C must report:
 
 ```text
 p50
 p95
 p99
 max
-样本数 N
-原始 CSV/JSON/波形
+sample count N
+raw CSV/JSON/waveform
 ```
 
-## 2. 测试条件
+## 2. Test conditions
 
-必须记录：
+Record:
 
 ```text
-报告率（1K / 2K / 4K / 8K）
-USB 模式（FS / HS）
-主机 OS
-USB 控制器
-固件版本 + SHA256
-硬件版本
-测量夹具
-日期
+report rate (1K / 2K / 4K / 8K)
+USB mode (FS / HS)
+host OS
+USB controller
+firmware version + SHA256
+hardware revision
+measurement fixture
+date
 ```
 
-内部传感器配置、内部算法和测试目标不需要公开。提交时可以只提供 C 数据和上述公开条件。
+Internal sensor configuration, internal algorithms, and internal targets need not be published. A submission may provide only the C data and the public conditions above.
 
-## 3. 硬件夹具
+## 3. Hardware fixture
 
-最小夹具：
+Minimum:
 
 ```text
-示波器或逻辑分析仪（至少 2 通道，建议 4 通道）
-被测鼠标
-USB 主机
-可选：高帧率相机/光电传感器
+oscilloscope or logic analyzer (2 channels minimum, 4 preferred)
+device under test
+USB host
+optional: high-speed camera / photodiode
 ```
 
-建议连接：
+Suggested mapping:
 
 ```text
-CH1  传感器帧事件（MOTION 或其他已知固定相位标记）
-CH2  USB SOF / USB report 指示（或主机侧同步点）
-CH3  主机捕获点（可选）
+CH1  sensor frame event (MOTION or another known fixed-phase marker)
+CH2  USB SOF / USB report indicator (or host-side synchronization point)
+CH3  host capture point (optional)
 ```
 
-如果只有软件 HID 时间戳：
+Software HID timestamps only:
 
 ```text
-只能标 L1
-不能标 L2/L3
-不能当作 C
+L1 only
+not L2/L3
+not C
 ```
 
-## 4. C 测量步骤
+## 4. C measurement procedure
 
-1. 固定固件、硬件、USB 端口、主机电源计划、报告率。
-2. 关闭后台省电/USB 选择性暂停；记录 OS 和 USB 控制器。
-3. 用夹具同时捕获传感器帧事件和 USB 报告到达事件。
-4. 每个样本记录一对时间戳：
+1. Fix firmware, hardware, USB port, host power plan, and report rate.
+2. Disable background power saving / USB selective suspend; record OS and USB controller.
+3. Capture the sensor frame event and USB report arrival event simultaneously.
+4. Record one timestamp pair per sample:
    ```text
    frame_us, usb_us
    ```
-5. 计算 `c_us = usb_us - frame_us`。
-6. 至少 10,000 个有效样本；建议多轮、不同时间。
-7. 保存原始文件，运行 `scripts/latency_stats.py`。
-8. 报告 p50/p95/p99/max、N、环境和夹具。
+5. Compute `c_us = usb_us - frame_us`.
+6. At least 10,000 valid samples; multiple rounds at different times are recommended.
+7. Save the raw file and run `scripts/latency_stats.py`.
+8. Report p50/p95/p99/max, N, environment, and fixture.
 
-建议分轮：
+Suggested rounds:
 
 ```text
-3 轮 × ≥10,000 样本
+3 rounds × ≥10,000 samples
 ```
 
-同一轮内不能改设置；改设置必须另起一条记录。
+Do not change settings within a round; a setting change requires a new record.
 
-## 5. 公平比较要求
+## 5. Fair comparison requirements
 
-同一排行榜行必须给出：
+Each leaderboard row must provide:
 
 ```text
-设备/型号
-固件版本 + SHA256（不发固件）
-报告率
-USB 模式（FS/HS）
+device/model
+firmware version + SHA256 (no firmware file)
+report rate
+USB mode (FS/HS)
 C p50 / p95 / p99 / max
-样本数
-测试级别（L2/L3）
-主机 OS/USB 控制器
-测量夹具
-原始数据链接
-日期
+sample count
+test level (L2/L3)
+host OS / USB controller
+measurement fixture
+raw data link
+date
 ```
 
-未满足以上内容的，不入榜。
+Missing fields = not ranked.
 
-## 6. 不允许的测量
+## 6. Disallowed measurements
 
 ```text
-只报 p50 不报 p99
-只报 HID 轮询间隔
-用显示器刷新率替代 C
-用鼠标厂商软件显示值替代原始数据
-用模型值/仿真值写成实测 C
-不同定义混在一起比较
-没有原始数据却标 L2/L3
+p50 only without p99
+HID polling interval only
+monitor refresh rate instead of C
+mouse-vendor software readout instead of raw data
+model/simulation values labeled as measured C
+mixing definitions in one comparison
+missing raw data labeled L2/L3
 ```
 
-## 7. 关于“手感”
+## 7. About "feel"
 
-“手感”不是单一数字。公开方法只对延迟做数字标准：
+"Feel" is not a single number. This public method gives numeric standards only for latency:
 
 ```text
-C / p99 / 报告率稳定性
+C / p99 / report-rate stability
 ```
 
-主观感受可以附带问卷，但必须标为 **subjective**，不能进入 C 排行榜。
+Subjective impressions may be attached, but must be marked **subjective** and cannot enter the C leaderboard.

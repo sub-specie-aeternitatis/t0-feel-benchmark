@@ -1,14 +1,14 @@
-# Watchlist: public “competitive firmware” and related projects
+# Watchlist: public "competitive firmware" and related projects
 
 This is **not a ranking**. It records public information and whether L2/L3 C data exists. No vendor is assigned a stage or ranked without raw data.
 
 | Project / family | Public info | C data | Stage/evidence |
 |---|---|---|---|
 | T0 / UWB1120 (this project) | Reference; no firmware published | none | S1 (code/build) |
-| ATK 绝鲨竞技固件 / ATK Shard “Competitive Firmware” | Publicly discussed modes: Basic / Competitive / Competitive MAX | none found | not verified / no L2 |
+| ATK "Juesha" Competitive Firmware / ATK Shard | Publicly discussed modes: Basic / Competitive / Competitive MAX | none found | not verified / no L2 |
 | CHAOS | Public reverse-engineering materials and public firmware profiles | none verified | not verified / no L2 |
 | VAXEE / NINJUTSO / CRDRAKO | Public reverse-engineering archive | none | no L2 data |
-| Other “竞技固件” | Public claims often lack fixture/raw data | none verified | not ranked |
+| Other "competitive firmware" | Public claims often lack fixture/raw data | none verified | not ranked |
 
 Public sources:
 
