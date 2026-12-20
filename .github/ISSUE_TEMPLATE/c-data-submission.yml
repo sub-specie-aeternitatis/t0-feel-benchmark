@@ -1,0 +1,127 @@
+name: C data submission
+description: Submit numeric L2/L3 C data. Do not attach firmware.
+title: "[C data] <team> / <device> / <report rate>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template accepts numeric C data only. **Do not attach firmware,
+        source, SDK files, keys, or NDA material.** A firmware version and
+        SHA256 are required for identification only.
+
+  - type: input
+    id: team
+    attributes:
+      label: Team / vendor / project
+      placeholder: "Example Team"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device / model
+      placeholder: "Example Mouse"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware_version
+    attributes:
+      label: Firmware version
+      placeholder: "1.2.3"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware_sha256
+    attributes:
+      label: Firmware SHA256 (not the firmware file)
+      placeholder: "64 hex characters"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: report_rate_hz
+    attributes:
+      label: Report rate (Hz)
+      options:
+        - "1000"
+        - "2000"
+        - "4000"
+        - "8000"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: usb_mode
+    attributes:
+      label: USB mode
+      options:
+        - "FS"
+        - "HS"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test_level
+    attributes:
+      label: Measurement level
+      options:
+        - "L2 (hardware fixture, self-measured)"
+        - "L3 (independent reproduction)"
+    validations:
+      required: true
+
+  - type: input
+    id: raw_data_url
+    attributes:
+      label: Raw C data URL
+      description: Stable link to CSV/JSON with frame_us and usb_us (or c_us)
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: stats
+    attributes:
+      label: C statistics
+      description: c_p50_us, c_p95_us, c_p99_us, c_max_us, sample_count
+      placeholder: |
+        c_p50_us:
+        c_p95_us:
+        c_p99_us:
+        c_max_us:
+        sample_count:
+    validations:
+      required: true
+
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Fixture / measurement conditions
+      description: Scope channels, sensor marker, USB capture, host OS, USB controller, ROUNDS
+      placeholder: "CH1 sensor marker; CH2 USB SOF..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Script output
+      description: Optional output from latency_stats.py / validate_submission.py
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I did not upload firmware, source, SDK, NDA files, keys, or personal data.
+          required: true
+        - label: I have permission to publish this data and raw trace under CC BY 4.0.
+          required: true
+        - label: I did not include internal sensor configuration, control algorithms, or NDA details.
+          required: true

@@ -1,0 +1,22 @@
+{
+  "schema": "t0-feel-benchmark/v1",
+  "team": "Example Team",
+  "device": "Example Mouse",
+  "firmware_version": "1.2.3",
+  "firmware_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "report_rate_hz": 8000,
+  "usb_mode": "HS",
+  "test_level": "L2",
+  "host_os": "Windows 11",
+  "usb_controller": "xHCI controller model",
+  "fixture": "scope CH1 sensor marker, CH2 USB SOF/report",
+  "sample_count": 10000,
+  "c_p50_us": 93.1,
+  "c_p95_us": 110.0,
+  "c_p99_us": 120.0,
+  "c_max_us": 140.0,
+  "sensor_mode": "official",
+  "raw_data_url": "https://example.invalid/raw.csv",
+  "date": "2026-12-20",
+  "submitter_confirmation": true
+}

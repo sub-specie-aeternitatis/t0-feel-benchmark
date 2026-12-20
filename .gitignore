@@ -1,0 +1,17 @@
+# No firmware or vendor binaries in this repository.
+*.hex
+*.bin
+*.elf
+*.a
+*.lib
+*.dll
+*.exe
+*.zip
+*.7z
+*.rar
+firmware/
+sdk/
+nda/
+NDA/
+*.kdbx
+.env
